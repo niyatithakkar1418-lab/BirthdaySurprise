@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday, Sweetheart! 🎂</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        font-family: 'Arial', sans-serif;
+        background-color: #ffe6f0;
+        color: #4b0082;
+        overflow: hidden;
+        font-size: 20px; /* smaller base font for mobile */
+    }
+    @media screen and (max-width: 600px) {
+        body {
+            font-size: 14px; /* mobile-friendly font */
+        }
+    }
+    .slide {
+        position: absolute;
+        width: 90%;
+        height: 90%;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        padding: 20px;
+        box-sizing: border-box;
+        border-radius: 15px;
+        opacity: 0;
+        transition: opacity 1s ease-in-out;
+    }
+    .slide.active {
+        display: flex;
+        opacity: 1;
+    }
+    .button-start, #continueButton {
+        background-color: #ff80ab;
+        color: white;
+        border: none;
+        padding: 12px 25px;
+        font-size: 1em;
+        border-radius: 30px;
+        cursor: pointer;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        transition: background-color 0.3s;
+    }
+    .button-start:hover, #continueButton:hover {
+        background-color: #ff52a2;
+    }
+    .heart-rain-container {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        overflow: hidden;
+        z-index: -1;
+    }
+    .heart {
+        position: absolute;
+        color: red;
+        font-size: 2em;
+        animation: fall linear infinite;
+    }
+    @keyframes fall {
+        0% { transform: translateY(-10vh); opacity: 1; }
+        100% { transform: translateY(110vh); opacity: 0; }
+    }
+    #cakeContainer {
+        margin-bottom: 20px;
+        position: relative;
+        cursor: pointer;
+    }
+    .cake {
+        font-size: 6em;
+        animation: pulse 1.5s infinite alternate;
+    }
+    .candle {
+        position: absolute;
+        top: -20px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 2em;
+        cursor: pointer;
+        transition: transform 0.2s;
+    }
+    .candle:hover { transform: translateX(-50%) scale(1.1); }
+    @keyframes pulse {
+        from { transform: scale(1); }
+        to { transform: scale(1.05); }
+    }
+    .star-container {
+        display: flex;
+        gap: 15px;
+        margin-top: 20px;
+        margin-bottom: 30px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .star {
+        font-size: 3em;
+        cursor: pointer;
+        transition: opacity 0.3s, transform 0.3s;
+        color: gold;
+    }
+    .star.hidden {
+        opacity: 0;
+        pointer-events: none;
+        transform: scale(0.5);
+    }
+    .message-text {
+        color: #4b0082;
+        font-size: 1.2em;
+        margin-top: 10px;
+        min-height: 40px;
+    }
+    .big-heart {
+        font-size: 6em;
+        cursor: pointer;
+        transition: transform 0.3s;
+    }
+    .big-heart:hover { transform: scale(1.1); }
+    .full-message {
+        max-height: 60vh;
+        overflow-y: auto;
+        text-align: left;
+        padding: 10px;
+        font-size: 1.1em;
+        line-height: 1.4;
+        color: #4b0082;
+    }
+    #cloudMsg {
+        background-color: #fff0f5;
+        padding: 20px;
+        border-radius: 20px;
+        border: 2px solid #ff80ab;
+    }
+</style>
+</head>
+
+<body>
+
+<audio id="bdayMusic" src="mix_1m16s (audio-joiner.com) (1).mp3" preload="auto" loop></audio>
+
+<div class="heart-rain-container"></div>
+
+<!-- Slide 1 -->
+<div id="slide1" class="slide active">
+    <h1>A Special Surprise Awaits...</h1>
+    <button class="button-start" onclick="startSurprise()">TAP HERE TO START THE SURPRISE</button>
+</div>
+
+<!-- Slide 2 -->
+<div id="slide2" class="slide">
+    <h2>Make A Wish Sweetheart, By Clicking On Candle❤️</h2>
+    <div id="cakeContainer">
+        <div class="cake">🎂</div>
+        <div class="candle" onclick="makeWish()">🕯️</div>
+    </div>
+    <p id="wishMsg" class="message-text"></p>
+    <h1 id="birthdayText" style="color:#ff1493; margin-top:20px; display:none;">Happy Birthday, Sweetheart!</h1>
+    <button id="continueButton2" class="button-start" onclick="nextSlide(3)" style="display:none; margin-top:15px;">Continue</button>
+</div>
+
+<!-- Slide 3 -->
+<div id="slide3" class="slide">
+    <h2 style="font-size:1.5em;">Tap the stars to reveal a message! ✨</h2>
+    <div class="star-container" id="starContainer3">
+        <span class="star" data-word="The">⭐</span>
+        <span class="star" data-word="Best">⭐</span>
+        <span class="star" data-word="Person">⭐</span>
+        <span class="star" data-word="I">⭐</span>
+        <span class="star" data-word="Have">⭐</span>
+        <span class="star" data-word="Ever">⭐</span>
+        <span class="star" data-word="Met">⭐</span>
+    </div>
+    <p id="starMsg3" class="message-text" style="font-size:1.5em;"></p>
+    <button id="next3Button" class="button-start" onclick="nextSlide(4)" style="display:none; margin-top:15px;">Continue</button>
+</div>
+
+<!-- Slide 4 Heart Message -->
+<div id="slide4" class="slide">
+    <h2 id="heart4Header">Tap the Heart!</h2>
+    <span class="big-heart" onclick="showMessage4()">❤️</span>
+    <div id="message4" class="full-message" style="display:none;"></div>
+    <button id="continueButton4" class="button-start" onclick="nextSlide(5)" style="display:none; margin-top:15px;">Tap here to continue</button>
+</div>
+
+<!-- Slide 5 -->
+<div id="slide5" class="slide">
+    <h2 style="font-size:1em;">Tap the stars for more wishes!</h2>
+    <div class="star-container" id="starContainer5">
+        <span class="star" data-sentence="Happy Birthday, gorgeous! You’ve got me smiling like an idiot just thinking about you 😏❤️">⭐</span>
+        <span class="star" data-sentence="Every time you look at me, my heart skips a beat and my brain goes chidkuram 😅💛">⭐</span>
+        <span class="star" data-sentence="I hope your day is as fun, wild, and irresistible as you are 🌸🔥">⭐</span>
+        <span class="star" data-sentence="May your dreams come true… and maybe save a few for me to make real 😉💫">⭐</span>
+        <span class="star" data-sentence="Thank you for being the kind of trouble I never want to get over 😘✨">⭐</span>
+    </div>
+    <p id="starMsg5" class="message-text" style="font-size:1.3em;"></p>
+    <button id="next5Button" class="button-start" onclick="nextSlide(6)" style="display:none; margin-top:15px;">Continue</button>
+</div>
+
+<!-- Slide 6 Bhoot Message -->
+<div id="slide6" class="slide">
+    <h2 style="color: #ff1493;">My Bhoot 💌</h2>
+    <div id="cloudMsg" class="full-message">
+        <p>You are a rare constellation in a sky full of ordinary stars, a soul whose kindness and warmth ripples through everyone lucky enough to know you ✨. <br>
+        Your laughter is a melody that lingers long after it fades, a gentle reminder that joy can be simple, pure, and unforgettable 🌸💛. <br>
+        There’s a strength in you that doesn’t shout but moves mountains quietly, a courage that inspires even in the smallest of moments 💫🕊️. <br>
+        Your heart is a universe of compassion, capable of holding both dreams and the weight of others with grace and love ❤️. <br>
+        Every glance, every word, every gesture of yours carries a magic so subtle yet so profound that it leaves the world better than it found it 🌟💖. <br>
+        You are fierce yet gentle, radiant yet humble, a beautiful paradox that makes the ordinary feel extraordinary — and I am endlessly grateful for the light you bring into this life ✨🌷. <br>
+        And then there’s you… the one who makes my thoughts go completely chidkuram 😏🔥. Every time you smile, I lose track of everything else 💛😉. <br>
+        Your laugh is pure mischief, and I swear it’s made to drive me wild 😍✨. Honestly… you’re dangerously cute, dangerously tempting, and I have zero defense against it 😘💫. <br>
+        Just the way you move, the way you look at me, the way you exist — I’m completely captivated 🌸❤️. <br>
+        If being around you is a crime, I’d gladly be caught over and over again 😏💖<br>
+        I miss you so much… more than I can even put into words ❤️🥺. <br>
+        It feels like everything is a little quieter, a little emptier without you here 🌙💔. <br>
+        Your voice, your smile, your presence — I miss it all so deeply 😣💖. <br>
+        I keep thinking about you at the most random moments, and every time, my heart pulls a little closer to you 💫🤍. <br>
+        Come back soon… because nothing feels the same without you 🌸✨. <br>
+        I love you so much, more than my heart can ever explain ❤️✨. You mean the world to me, and I hope today brings you all the happiness, peace, and magic you deserve 🌸💫. <br>
+        Enjoy your day to the fullest, smile big, laugh loud, and let every moment remind you how truly special you are 😄🌟. I’m always here for you, thinking of you, and cheering for everything that makes your heart shine 💖🌈. <br>
+        Have the most beautiful day, bhoot 🤍🥰.</p>
+    </div>
+</div>
+
+<script>
+const totalSlides = 6;
+let currentSlide = 1;
+const heartContainer = document.querySelector('.heart-rain-container');
+const bdayMusic = document.getElementById('bdayMusic');
+
+// Heart rain
+function createHeartRain(count){
+    for(let i=0;i<count;i++){
+        const heart=document.createElement('div');
+        heart.classList.add('heart');
+        heart.innerHTML='❤️';
+        heart.style.left=`${Math.random()*100}vw`;
+        heart.style.animationDuration=`${6 + Math.random()*4}s`;
+        heart.style.fontSize=`${1 + Math.random()*1.5}em`;
+        heart.style.opacity=`${Math.random()*0.5 +0.7}`;
+        heart.style.top=`${-Math.random()*100}vh`;
+        heartContainer.appendChild(heart);
+    }
+}
+
+// Slide navigation
+function showSlide(slideNumber){
+    document.querySelectorAll('.slide').forEach(slide=>slide.classList.remove('active'));
+    const nextSlideElement=document.getElementById(`slide${slideNumber}`);
+    if(nextSlideElement) nextSlideElement.classList.add('active');
+    currentSlide=slideNumber;
+}
+
+function nextSlide(slideNumber){ showSlide(slideNumber); }
+
+// Slide 1
+function startSurprise(){
+    bdayMusic.play().catch(()=>console.log("Music blocked"));
+    createHeartRain(40);
+    showSlide(2);
+}
+
+// Typewriter effect
+function typeWriter(elementId,text,index,callback){
+    if(index<text.length){
+        document.getElementById(elementId).innerHTML+=text.charAt(index);
+        setTimeout(()=>typeWriter(elementId,text,index+1,callback),30);
+    } else if(callback){ callback(); }
+}
+
+// Slide 2
+function makeWish(){
+    const wishMsg = document.getElementById('wishMsg');
+    const birthdayText = document.getElementById('birthdayText');
+    const continueBtn = document.getElementById('continueButton2');
+    wishMsg.innerHTML = "";
+    birthdayText.style.display='none';
+    continueBtn.style.display='none';
+    typeWriter('wishMsg',"Your wish will be fulfilled! ✨",0,()=>{
+        setTimeout(()=>{ birthdayText.style.display='block'; continueBtn.style.display='block'; },800);
+    });
+}
+
+// Slide 3 & 5
+function setupStarListener(slideNumber,messageType){
+    const starContainer=document.getElementById(`starContainer${slideNumber}`);
+    const messageDisplay=document.getElementById(`starMsg${slideNumber}`);
+    const nextButton=document.getElementById(`next${slideNumber}Button`);
+    const stars=Array.from(starContainer.querySelectorAll('.star'));
+    let messagesRevealed=[];
+    stars.forEach(star=>{
+        star.onclick=function(){
+            if(this.classList.contains('hidden')) return;
+            this.classList.add('hidden');
+            if(messageType==='word'){
+                messagesRevealed.push(star.getAttribute('data-word'));
+                messageDisplay.innerHTML=messagesRevealed.join(' ');
+            } else if(messageType==='sentence'){
+                messagesRevealed.push(star.getAttribute('data-sentence'));
+                messageDisplay.innerHTML=messagesRevealed.join('<br>');
+            }
+            if(stars.every(s=>s.classList.contains('hidden'))){
+                nextButton.style.display='block';
+            }
+        };
+    });
+}
+
+// Slide 4 heart message with typewriter
+function showMessage4(){
+    const messageText = `Happy Birthday to my special person! 🎉❤️
+On your special day, I want to tell you how deeply you are cherished.
+You are a rare light in this world, a soul that turns ordinary moments into something magical ✨.
+May your heart always find peace, your spirit soar freely, and your laughter echo in every corner of your life 😄💛.
+Every moment with you is a treasure, every memory a jewel, and every dream you hold deserves to shine 🌸🌟.
+Thank you for being the beautiful, inspiring, and extraordinary person you are 🎂💖.
+May all your wishes come true, not just today but in every sunrise 🌅💫.
+I wish for your happiness to overflow like a river that never ends, for success to find you in every step you take 🏆🌿, and for love to embrace you in all its forms ❤️🕊️.
+May your dreams grow taller than the highest mountains ⛰️, and may joy dance in your life in ways words can’t capture 🌈✨.`;
+    document.getElementById('message4').innerHTML = '';
+    document.getElementById('message4').style.display='block';
+    document.getElementById('heart4Header').style.display='none';
+    document.getElementById('continueButton4').style.display='block';
+    typeWriter('message4',messageText,0);
+}
+
+// Initial setup
+window.onload=function(){
+    showSlide(1);
+    setupStarListener(3,'word');
+    setupStarListener(5,'sentence');
+};
+</script>
+
+</body>
+</html>
